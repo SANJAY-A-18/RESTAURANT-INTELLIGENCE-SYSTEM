@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Restaurant Intelligence System</title>
+        <link rel="stylesheet" href="src/styles.css">
+    </head>
+    <body class="light-theme">
+        <div class="app-container">
+
+            <!-- =============== ROLE SELECTION =============== -->
+            <div id="roleView" class="view active">
+                <div class="role-hero">
+                    <div class="role-header">
+                        <div class="role-icon-wrapper">
+                            <svg class="role-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </div>
+                        <h1>Restaurant Intelligence System</h1>
+                        <p class="subtitle">AI-powered platform for restaurant insights and decision making</p>
+                    </div>
+
+                    <div class="role-grid">
+                        <button class="role-card" onclick="showUser()" data-role="user">
+                            <div class="role-card-icon user-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <h2>User</h2>
+                            <p>Predict ratings, get recommendations, and classify cuisines</p>
+                        </button>
+
+                        <button class="role-card" onclick="showOwner()" data-role="owner">
+                            <div class="role-card-icon owner-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 50px; height: 50px;">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                                    <circle cx="12" cy="14" r="1"/>
+                                </svg>
+                            </div>
+                            <h2>Owner</h2>
+                            <p>View analytics, trends, and performance metrics</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =============== USER DASHBOARD =============== -->
+            <div id="userView" class="view">
+                <div class="topbar">
+                    <div class="topbar-content">
+                        <div class="topbar-title">
+                            <svg class="topbar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 30px; height: 30px;">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            <h2>User Dashboard</h2>
+                        </div>
+                        <div class="topbar-actions">
+                            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <line x1="12" y1="1" x2="12" y2="3"/>
+                                    <line x1="12" y1="21" x2="12" y2="23"/>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                    <line x1="1" y1="12" x2="3" y2="12"/>
+                                    <line x1="21" y1="12" x2="23" y2="12"/>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                                </svg>
+                                <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                </svg>
+                            </button>
+                            <button class="logout-btn" onclick="logout()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+
+                    <!-- RATING PREDICTION -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon rating-icon">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="12 2 15.09 10.26 24 10.5 17.55 16.16 19.98 24.5 12 18.92 4.02 24.5 6.45 16.16 0 10.5 8.91 10.26 12 2"/>
+                                </svg>
+                            </div>
+                            <h2>Rating Prediction</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-grid">
+                                <input id="r1" type="number" placeholder="Average Cost for Two (e.g., 500)">
+                                <input id="r2" type="number" placeholder="Votes (e.g., 200)">
+                                <input id="r3" type="number" placeholder="Price Range 1-4 (e.g., 2)">
+                                <input id="r4" type="number" placeholder="City Encoded (e.g., 1)">
+                            </div>
+                            <button class="btn btn-primary" onclick="predictRating()">
+                                <span>Predict Rating</span>
+                            </button>
+                            <div id="ratingOut" class="output"></div>
+                        </div>
+                    </div>
+
+                    <!-- RECOMMENDATIONS -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon reco-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                            </div>
+                            <h2>Restaurant Recommendations</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-grid">
+                                <input id="c1" type="text" placeholder="City (e.g., New Delhi)">
+                                <input id="c2" type="text" placeholder="Cuisine (e.g., North Indian)">
+                                <input id="c3" type="number" placeholder="Max Cost for Two (e.g., 800)">
+                                <input id="c4" type="number" placeholder="Minimum Rating (e.g., 3.5)">
+                            </div>
+                            <button class="btn btn-primary" onclick="getRecommendations()">
+                                <span>Get Recommendations</span>
+                            </button>
+                            <div id="cout" class="output"></div>
+                        </div>
+                    </div>
+
+                    <!-- CUISINE CLASSIFICATION -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon cuisine-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M6 13L3 16m0 0l3 3m-3-3h18M18 11l3-3m0 0l-3-3m3 3H3"/>
+                                </svg>
+                            </div>
+                            <h2>Cuisine Classification</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-grid">
+                                <input id="k1" type="number" placeholder="Average Cost for Two (e.g., 300)">
+                                <input id="k2" type="number" placeholder="Votes (e.g., 150)">
+                                <input id="k3" type="number" placeholder="City Encoded (e.g., 1)">
+                                <input id="k4" type="number" placeholder="Price Range 1-4 (e.g., 1)">
+                            </div>
+                            <button class="btn btn-primary" onclick="classifyCuisine()">
+                                <span>Classify Cuisine</span>
+                            </button>
+                            <div id="kout" class="output"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- =============== OWNER DASHBOARD =============== -->
+            <div id="ownerView" class="view">
+                <div class="topbar">
+                    <div class="topbar-content">
+                        <div class="topbar-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" style="width: 28px; height: 28px;">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+                                <circle cx="12" cy="14" r="1"/>
+                            </svg>
+                            <h2>Owner Dashboard</h2>
+                        </div>
+                        <div class="topbar-actions">
+                            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+                                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="5"/>
+                                    <line x1="12" y1="1" x2="12" y2="3"/>
+                                    <line x1="12" y1="21" x2="12" y2="23"/>
+                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                                    <line x1="1" y1="12" x2="3" y2="12"/>
+                                    <line x1="21" y1="12" x2="23" y2="12"/>
+                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                                </svg>
+                                <svg class="moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                                </svg>
+                            </button>
+                            <button class="logout-btn" onclick="logout()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+
+                    <!-- ANALYTICS -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon analytics-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7"/>
+                                    <rect x="14" y="3" width="7" height="7"/>
+                                    <rect x="14" y="14" width="7" height="7"/>
+                                    <rect x="3" y="14" width="7" height="7"/>
+                                </svg>
+                            </div>
+                            <h2>City-wise Analytics</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-grid single">
+                                <input id="topN" type="number" placeholder="Number of top cities (e.g., 5)">
+                            </div>
+                            <button class="btn btn-primary" onclick="loadAnalytics()">
+                                <span>Load Analytics</span>
+                            </button>
+                            <div id="aout" class="output"></div>
+                        </div>
+                    </div>
+
+                    <!-- MODEL SUMMARY -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-icon summary-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3"/>
+                                    <polyline points="12 12 20 7.5"/>
+                                    <polyline points="12 12 12 21"/>
+                                    <polyline points="12 12 4 7.5"/>
+                                </svg>
+                            </div>
+                            <h2>Model Summary</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="model-list">
+                                <div class="model-item">
+                                    <div class="card-icon rating-icon">
+                                        <svg viewBox="0 0 24 24" fill="currentColor">
+                                            <polygon points="12 2 15.09 10.26 24 10.5 17.55 16.16 19.98 24.5 12 18.92 4.02 24.5 6.45 16.16 0 10.5 8.91 10.26 12 2"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Rating Prediction</h3>
+                                        <p>Regression model that predicts restaurant ratings based on cost, votes, and location</p>
+                                    </div>
+                                </div>
+                                <div class="model-item">
+                                    <div class="card-icon reco-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                            <polyline points="9 22 9 12 15 12 15 22"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Recommendation System</h3>
+                                        <p>Rule-based filtering system that suggests restaurants based on preferences and constraints</p>
+                                    </div>
+                                </div>
+                                <div class="model-item">
+                                    <div class="card-icon cuisine-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M6 13L3 16m0 0l3 3m-3-3h18M18 11l3-3m0 0l-3-3m3 3H3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3>Cuisine Classification</h3>
+                                        <p>Logistic regression model that classifies restaurant cuisines based on various features</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <script src="src/script.js"></script>
+    </body>
+</html>
